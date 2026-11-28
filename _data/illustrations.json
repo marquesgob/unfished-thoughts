@@ -1,0 +1,45 @@
+{
+  "the-library": {
+    "title": "A biblioteca",
+    "description": "Estantes e lamparinas cercam Goby no interior da torre.",
+    "category": "Cenários",
+    "alt": "Goby em uma biblioteca iluminada por lamparinas, diante de uma janela circular voltada para o oceano.",
+    "alt_en": "Goby in a lamp-lit library beside a round window overlooking the ocean."
+  },
+  "the-reader": {
+    "title": "Goby leitor",
+    "description": "Gravura em papel envelhecido de Goby com um livro aberto.",
+    "category": "Gravuras",
+    "alt": "Gravura sépia de Goby lendo um livro aberto, com chapéu pontiagudo e manto escuro.",
+    "alt_en": "Sepia engraving of Goby in a pointed hat and dark cloak, reading an open book."
+  },
+  "a-moment-of-silence": {
+    "title": "Um momento de silêncio",
+    "description": "Goby faz uma pausa para contemplar o oceano do outro lado da janela.",
+    "category": "Reflexões",
+    "alt": "Goby contempla o oceano pela janela circular da torre, junto a uma lamparina.",
+    "alt_en": "Goby gazes at the ocean through the tower’s round window beside a glowing lamp."
+  },
+  "the-writing-desk": {
+    "title": "A escrivaninha",
+    "description": "Goby escreve à luz de uma lamparina, entre livros e papéis.",
+    "category": "Cotidiano",
+    "alt": "Goby escreve com uma pena em uma escrivaninha coberta de livros e papéis.",
+    "alt_en": "Goby writes with a quill at a desk covered in books and papers."
+  },
+  "lost-in-the-depths": {
+    "title": "Perdidos nas profundezas",
+    "description": "Goby leva uma pequena luz para explorar o fundo do mar.",
+    "category": "Oceano",
+    "alt": "Goby ilumina o caminho nas profundezas com uma luz dourada.",
+    "alt_en": "Goby lights the way through the ocean depths with a golden light."
+  },
+  "reference": {
+    "title": "Referência de Goby",
+    "description": "Retrato canônico do peixe mago, com seu chapéu escuro e bordados dourados.",
+    "category": "Magia",
+    "alt": "Retrato de Goby, um peixe mago de olhos dourados, manto escuro e chapéu pontiagudo.",
+    "alt_en": "Portrait of Goby, a golden-eyed wizard fish in a dark cloak and pointed hat."
+  }
+}
+

@@ -1,0 +1,10 @@
+{
+  "ciencia": {"pt": "Ciência", "en": "Science"},
+  "filosofia": {"pt": "Filosofia", "en": "Philosophy"},
+  "fe-e-teologia": {"pt": "Fé e teologia", "en": "Faith and Theology"},
+  "educacao": {"pt": "Educação", "en": "Education"},
+  "cultura": {"pt": "Cultura", "en": "Culture"},
+  "cotidiano": {"pt": "Cotidiano", "en": "Everyday Life"},
+  "ideias": {"pt": "Ideias e hipóteses", "en": "Ideas and Hypotheses"},
+  "avulsos": {"pt": "Pensamentos avulsos", "en": "Miscellaneous Thoughts"}
+}

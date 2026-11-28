@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="editor-token" content="__SESSION_TOKEN__">
+<title>Escrivaninha · Unfinished Thoughts...</title>
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/editor.css">
+<script src="/assets/js/preferences.js"></script>
+<script defer src="/editor.js"></script>
+<script defer src="/illustrations.js"></script>
+</head>
+<body class="editor">
+<header class="editor-header">
+  <a class="brand" href="/"><img src="/assets/images/ornaments/compass.svg" alt="" width="32" height="32">Unfinished Thoughts...</a>
+  <nav aria-label="Publicação">
+    <button id="validate" type="button">Validar site</button>
+    <button id="view-site" type="button">Visualizar site</button>
+    <button id="git" type="button">Git</button>
+    <button id="settings" type="button">Configurações</button>
+  </nav>
+</header>
+<main class="workspace">
+  <aside class="library" aria-labelledby="library-title">
+    <div class="library-head">
+      <h1 id="library-title">Escrivaninha</h1>
+      <button id="new" class="primary" type="button">Novo texto</button>
+      <label for="filter">Encontrar publicação</label>
+      <input id="filter" type="search" placeholder="Título ou identificador">
+    </div>
+    <ul id="library-list"></ul>
+  </aside>
+  <div class="editor-area">
+    <p id="status" role="status" aria-live="polite">Abrindo a escrivaninha…</p>
+    <div id="empty" class="editor-empty" hidden>
+      <div><p>Abra um texto na estante ou escreva um novo.</p>
+        <button class="open-illustrations" type="button">Ilustrações do Goby</button>
+      </div>
+      <figure class="section-art empty-desk">
+        <img src="/assets/images/goby/illustrations/display/the-writing-desk.webp" width="900" height="600"
+             alt="Goby escreve à luz de uma lamparina, entre livros e papéis." decoding="async">
+      </figure>
+    </div>
+    <form id="form" hidden>
+      <fieldset id="fields">
+        <div class="editor-actions">
+          <div id="versions" role="group" aria-label="Versões"></div>
+          <div class="action-buttons">
+            <button id="save" type="button">Salvar rascunho</button>
+            <button id="publish" class="primary" type="button">Publicar localmente</button>
+            <details class="more"><summary>Mais ações</summary><div class="popover">
+              <button id="duplicate" type="button">Duplicar</button>
+              <button id="unpublish" type="button">Despublicar</button>
+              <button id="delete" type="button">Excluir versão</button>
+            </div></details>
+          </div>
+        </div>
+        <div class="record-info"><code id="post-id"></code><span id="post-state"></span><span id="word-count"></span></div>
+        <div class="editor-titles">
+          <label>Título <input name="title" placeholder="Opcional"></label>
+          <label>Subtítulo <input name="subtitle"></label>
+        </div>
+        <details class="metadata">
+          <summary>Metadados</summary>
+          <div class="metadata-grid">
+            <label>Assunto <select name="category" id="category"></select></label>
+            <button id="new-category" type="button">Criar assunto</button>
+            <label>Formato <select name="format"></select></label>
+            <label>Maturidade <select name="maturity"></select></label>
+            <p class="field-note">Rascunho é um estado intelectual. Use Salvar rascunho para manter uma versão privada.</p>
+            <label>Tags <input name="tags" placeholder="Separadas por vírgula"></label>
+            <label>Palavras-chave <input name="keywords" placeholder="Separadas por vírgula"></label>
+            <label>Data de publicação <input type="date" name="date"></label>
+            <label>Última atualização <input type="date" name="updated"></label>
+            <label>Assinatura <textarea name="signature" rows="2"></textarea></label>
+            <label>Publicações relacionadas <select name="related" multiple size="3"></select></label>
+            <div class="cover-fields">
+              <label>Endereço da capa <input name="cover" readonly></label>
+              <div><button id="upload-cover" type="button">Escolher capa</button> <button id="clear-cover" type="button">Remover capa</button></div>
+              <label>Texto alternativo da capa <input name="cover_alt"></label>
+              <label>Legenda da capa <input name="cover_caption"></label>
+              <label>Tamanho da capa <select name="cover_size"><option value="">Padrão</option><option value="small">Pequeno</option><option value="medium">Médio</option><option value="large">Grande</option></select></label>
+              <label>Alinhamento da capa <select name="cover_align"><option value="">Padrão</option><option value="start">Esquerda</option><option value="center">Centro</option><option value="end">Direita</option></select></label>
+            </div>
+            <label class="checkbox"><input type="checkbox" name="demo"> Publicação fictícia de demonstração</label>
+          </div>
+        </details>
+        <div class="writing">
+          <section class="writing-input">
+            <label for="markdown">Texto em Markdown</label>
+            <div class="toolbar" role="group" aria-label="Formatação">
+              <button type="button" data-mark="bold"><b>Negrito</b></button>
+              <button type="button" data-mark="italic"><i>Itálico</i></button>
+              <button type="button" data-mark="heading">Título</button>
+              <button type="button" data-mark="quote">Citação</button>
+              <button type="button" data-mark="list">Lista</button>
+              <button type="button" data-mark="link">Link</button>
+              <button type="button" data-mark="table">Tabela</button>
+              <button type="button" data-mark="footnote">Nota de rodapé</button>
+              <button type="button" data-mark="math">Equação</button>
+              <button type="button" data-mark="code">Código</button>
+              <button type="button" id="inline-image">Imagem</button>
+              <button type="button" class="open-illustrations">Ilustrações do Goby</button>
+              <button type="button" id="add-reference">Referência</button>
+            </div>
+            <textarea id="markdown" name="body" rows="15" spellcheck="true"></textarea>
+          </section>
+          <section class="preview">
+            <div><label for="preview-theme">Tema da prévia</label><select id="preview-theme"><option value="">Sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select></div>
+            <iframe id="preview" title="Prévia do texto no tema do blog" sandbox="allow-same-origin"></iframe>
+          </section>
+        </div>
+        <details class="metadata">
+          <summary>Notas posteriores, referências e histórico editorial</summary>
+          <div class="supplement-fields">
+            <label>Notas posteriores (Markdown) <textarea name="links_note" rows="3"></textarea></label>
+            <label>Referências (Markdown) <textarea name="references" rows="3"></textarea></label>
+            <label>Histórico editorial (Markdown) <textarea name="history" rows="3"></textarea></label>
+          </div>
+        </details>
+      </fieldset>
+    </form>
+  </div>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <form method="dialog">
+    <h2 id="dialog-title"></h2>
+    <div id="dialog-content"></div>
+    <div class="dialog-actions"><button value="cancel" formnovalidate>Fechar</button><button id="dialog-confirm" class="primary" value="confirm">Confirmar</button></div>
+  </form>
+</dialog>
+<dialog id="illustration-gallery" class="illustration-gallery" aria-labelledby="illustration-title">
+  <header class="gallery-header">
+    <h2 id="illustration-title">Ilustrações do Goby</h2>
+    <form method="dialog"><button type="submit">Fechar</button></form>
+  </header>
+  <div class="gallery-filters">
+    <label>Pesquisar ilustrações <input id="illustration-search" type="search" placeholder="Nome ou descrição" autofocus></label>
+    <label>Categoria <select id="illustration-category"><option value="">Todas</option></select></label>
+  </div>
+  <p id="illustration-status" class="gallery-status" role="status"></p>
+  <div class="gallery-body">
+    <ul id="illustration-list" class="illustration-list" aria-label="Ilustrações disponíveis"></ul>
+    <div id="illustration-detail" class="illustration-detail" hidden>
+      <h3 id="illustration-name"></h3>
+      <p id="illustration-file" class="field-note"></p>
+      <p id="illustration-description"></p>
+      <img id="illustration-preview" class="illustration-preview" alt="" decoding="async">
+      <a id="illustration-full" href="" target="_blank" rel="noopener">Ampliar imagem (nova aba)</a>
+      <form id="illustration-use">
+        <label>Texto alternativo <input name="alt" maxlength="250" required></label>
+        <label>Legenda <input name="caption"></label>
+        <div class="gallery-placement">
+          <label>Alinhamento <select name="align"><option value="start">Esquerda</option><option value="center" selected>Centro</option><option value="end">Direita</option></select></label>
+          <label>Tamanho <select name="size"><option value="small">Pequeno</option><option value="medium" selected>Médio</option><option value="large">Grande</option></select></label>
+        </div>
+        <div id="illustration-actions" class="gallery-actions">
+          <button class="primary" type="button" data-illustration-use="inline">Inserir no texto</button>
+          <button type="button" data-illustration-use="cover">Usar como capa</button>
+        </div>
+      </form>
+      <p id="illustration-open-note" class="field-note" hidden>Abra um texto para usar esta ilustração.</p>
+      <details id="illustration-metadata">
+        <summary>Editar metadados</summary>
+        <form id="illustration-metadata-form">
+          <label>Nome <input name="title" maxlength="100"></label>
+          <label>Descrição <textarea name="description" maxlength="450" rows="3"></textarea></label>
+          <label>Categoria da ilustração <select name="category"></select></label>
+          <label>Texto alternativo padrão em português <input name="alt" maxlength="250"></label>
+          <label>Texto alternativo padrão em inglês <input name="alt_en" maxlength="250" lang="en"></label>
+          <div><button type="submit">Salvar metadados</button></div>
+        </form>
+      </details>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>
