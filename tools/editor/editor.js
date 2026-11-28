@@ -75,6 +75,11 @@ async function refresh() {
   libraryList();
 }
 
+async function refreshEditor(record) {
+  await refresh();
+  openRecord(record);
+}
+
 function versionControls() {
   const { id, lang } = active.meta;
   $("#versions").replaceChildren(...["pt", "en"].map(value => {
@@ -98,6 +103,7 @@ function versionControls() {
   $("#post-state").textContent = active.draft
     ? active.published ? "Rascunho privado com versão pública local" : "Rascunho privado"
     : "Público local";
+  window.editorSync?.renderActive();
 }
 
 function openRecord(record) {
@@ -332,6 +338,7 @@ async function gitDialog() {
     if (await ask("Confirmar commit local", reviewContent, "Criar commit")) {
       const commit = await api("commit", { token: review.token, message: msg.field.value,
         files: toggles.filter(field => field.checked).map(field => field.value) });
+      await window.editorSync.refresh();
       notice("Commit local criado. " + commit.commit);
     }
   }
@@ -343,6 +350,7 @@ async function gitDialog() {
     if (await ask("Confirmar envio ao GitHub", [node("p", "Branch de destino: " + review.branch), node("h3", "Commits"),
       commits.rows, node("h3", "Arquivos afetados"), files.rows], "Enviar commits")) {
       await api("push", { token: review.token });
+      await window.editorSync.refresh();
       notice("Commits enviados.");
     }
   }
@@ -376,8 +384,8 @@ $("#publish").addEventListener("click", () => act(async () => {
     node("p", "Esta versão entrará na estante e no próximo build local. O envio ao GitHub tem uma confirmação própria."),
   ], "Publicar localmente")) return;
   const record = await api("publish", { id: active.meta.id, lang: active.meta.lang, revision: active.revision });
-  await refresh();
-  openRecord(record);
+  await refreshEditor(record);
+  await window.editorSync.refresh();
   notice("Versão pública no build local.");
 }));
 
@@ -385,16 +393,19 @@ for (const operation of ["delete", "unpublish"]) {
   $("#" + operation).addEventListener("click", () => act(async () => {
     $(".more").open = false;
     const deleting = operation === "delete";
-    if (!await ask(deleting ? "Excluir esta versão?" : "Despublicar esta versão?", [
+    const choice = await window.editorSync.chooseRemoval(deleting ? "Excluir esta versão?" : "Despublicar esta versão?", [
       node("p", deleting ? "A versão pública local e o rascunho deste idioma serão excluídos, se existirem." :
         "A versão ficará disponível como rascunho privado."),
-      node("p", "Conteúdo já enviado a um repositório público pode permanecer no histórico Git."),
-    ], deleting ? "Excluir versão" : "Despublicar")) return;
+      node("p", "Uma remoção do site público pode deixar o texto no histórico Git."),
+    ], active.published, deleting ? "Excluir" : "Despublicar");
+    if (!choice) return;
     if (!deleting) await flush();
-    const record = await api(operation, { id: active.meta.id, lang: active.meta.lang, revision: active.revision });
-    await refresh();
-    openRecord(record);
+    const { id, lang } = active.meta;
+    const record = await api(operation, { id, lang, revision: active.revision });
+    await refreshEditor(record);
+    await window.editorSync.refresh();
     notice(deleting ? "Versão excluída." : "Versão despublicada neste computador.");
+    if (choice === "online") await window.editorSync.send(id, lang, false);
   }));
 }
 
@@ -503,7 +514,6 @@ $("#view-site").addEventListener("click", () => {
 $("#git").addEventListener("click", () => act(gitDialog));
 
 void act(async () => {
-  await refresh();
-  openRecord(null);
+  await refreshEditor(null);
 });
 

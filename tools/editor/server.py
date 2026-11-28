@@ -17,6 +17,7 @@ from tools.content import (GOBY_IMAGE_PREFIX, LANGUAGES, ROOT, WORDS, Post, goby
 from tools.illustrations import Illustrations
 from .gitflow import Git
 from .library import IMAGE_LIMIT, Library
+from .online import OnlinePublication
 
 MAX_JSON = 3 * 1024 * 1024
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https:; "
@@ -34,6 +35,7 @@ class EditorServer(ThreadingHTTPServer):
         self.lock = RLock()
         self.library = Library(root)
         self.git = Git(self.library)
+        self.online = OnlinePublication(self.git)
         self.labels = read_json(self.library.root / "_data/translations.json")
 
     def api(self, route, values):
@@ -50,7 +52,19 @@ class EditorServer(ThreadingHTTPServer):
         if route == "/api/publish":
             return lib.publish(values["id"], values["lang"], values["revision"])
         if route in {"/api/unpublish", "/api/delete"}:
-            return lib.remove(values["id"], values["lang"], values["revision"], route == "/api/unpublish")
+            identifier, language = values["id"], values["lang"]
+            record = lib.get(identifier, language)
+            if record["published"] and record["revision"] == values["revision"]:
+                self.online.remember_removal(identifier, language)
+            return lib.remove(identifier, language, values["revision"], route == "/api/unpublish")
+        if route == "/api/sync/status":
+            return self.online.status()
+        if route == "/api/sync/review":
+            return self.online.review(values["id"], values["lang"], values["present"])
+        if route == "/api/sync/send":
+            return self.online.send(values["token"])
+        if route == "/api/sync/check":
+            return self.online.check(values["id"], values["lang"])
         if route == "/api/category":
             return lib.add_category(values["id"], values["pt"], values["en"])
         if route == "/api/illustrations":
@@ -127,7 +141,7 @@ class Handler(BaseHTTPRequestHandler):
                     b"__SESSION_TOKEN__", self.server.token.encode())
                 self.respond(200, html, "text/html; charset=utf-8")
                 return
-            if route in {"/editor.css", "/editor.js", "/illustrations.js"}:
+            if route in {"/editor.css", "/editor.js", "/illustrations.js", "/sync.js"}:
                 source = root / "tools/editor" / route[1:]
             elif route.startswith(GOBY_IMAGE_PREFIX):
                 name = route.removeprefix(GOBY_IMAGE_PREFIX)

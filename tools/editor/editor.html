@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="/editor.css">
 <script src="/assets/js/preferences.js"></script>
 <script defer src="/editor.js"></script>
+<script defer src="/sync.js"></script>
 <script defer src="/illustrations.js"></script>
 </head>
 <body class="editor">
@@ -33,6 +34,11 @@
   </aside>
   <div class="editor-area">
     <p id="status" role="status" aria-live="polite">Abrindo a escrivaninha…</p>
+    <details id="sync-panel" class="sync-panel" hidden>
+      <summary>Sincronização com o site público</summary>
+      <button id="sync-refresh" type="button">Atualizar situação local</button>
+      <ul id="sync-list"></ul>
+    </details>
     <div id="empty" class="editor-empty" hidden>
       <div><p>Abra um texto na estante ou escreva um novo.</p>
         <button class="open-illustrations" type="button">Ilustrações do Goby</button>
@@ -47,16 +53,17 @@
         <div class="editor-actions">
           <div id="versions" role="group" aria-label="Versões"></div>
           <div class="action-buttons">
-            <button id="save" type="button">Salvar rascunho</button>
-            <button id="publish" class="primary" type="button">Publicar localmente</button>
+            <button id="save" type="button">Salvar rascunho privado</button>
+            <button id="publish" type="button">Publicar localmente</button>
+            <button id="publish-online" class="primary" type="button">Publicar online</button>
             <details class="more"><summary>Mais ações</summary><div class="popover">
               <button id="duplicate" type="button">Duplicar</button>
               <button id="unpublish" type="button">Despublicar</button>
-              <button id="delete" type="button">Excluir versão</button>
+              <button id="delete" type="button">Excluir publicação</button>
             </div></details>
           </div>
         </div>
-        <div class="record-info"><code id="post-id"></code><span id="post-state"></span><span id="word-count"></span></div>
+        <div class="record-info"><code id="post-id"></code><span id="post-state"></span><span id="sync-state"></span><span id="word-count"></span></div>
         <div class="editor-titles">
           <label>Título <input name="title" placeholder="Opcional"></label>
           <label>Subtítulo <input name="subtitle"></label>
@@ -68,7 +75,7 @@
             <button id="new-category" type="button">Criar assunto</button>
             <label>Formato <select name="format"></select></label>
             <label>Maturidade <select name="maturity"></select></label>
-            <p class="field-note">Rascunho é um estado intelectual. Use Salvar rascunho para manter uma versão privada.</p>
+            <p class="field-note">Rascunho é um estado intelectual. Use Salvar rascunho privado para manter uma versão privada.</p>
             <label>Tags <input name="tags" placeholder="Separadas por vírgula"></label>
             <label>Palavras-chave <input name="keywords" placeholder="Separadas por vírgula"></label>
             <label>Data de publicação <input type="date" name="date"></label>

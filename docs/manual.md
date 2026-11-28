@@ -24,15 +24,15 @@ Em **Mais ações**, você pode duplicar um texto, despublicar uma versão mante
 
 O repositório deve estar no GitHub e a conta precisa ter permissão para configurar Pages.
 
-1. Na Escrivaninha, use **Validar site** e **Visualizar site**.
-2. Em **Git → Revisar commit**, confira os arquivos afetados e selecione os que fazem parte da publicação. Inclua as imagens e a definição de assunto novas, quando aplicável. Informe a mensagem e confirme **Criar commit**.
-3. Em **Git → Revisar envio**, confira os commits, os arquivos e o branch de destino. Confirme **Enviar commits**. Se a autenticação local exigir abrir uma sessão interativa, use a alternativa abaixo.
-4. No GitHub, faça a configuração inicial em **Settings → Pages → Build and deployment → Source → GitHub Actions**. Na aba **Actions**, abra o workflow **GitHub Pages** e selecione **Run workflow** no branch que recebeu o commit. Repita a execução do workflow para cada atualização que quiser colocar no ar.
-5. Abra o endereço exibido na execução concluída e verifique as duas edições. O workflow usa o endereço informado pelo GitHub Pages, inclusive quando o repositório fica em uma subpasta. [Configurar a origem do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+1. No GitHub, faça a configuração inicial em **Settings → Pages → Build and deployment → Source → GitHub Actions**. O workflow precisa estar no `main` remoto. Para enviar a atualização inicial do workflow, use o GitHub Desktop. [Configurar a origem do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+2. No editor, abra uma publicação e clique em **Publicar online** ou **Atualizar publicação online**. A preparação salva e valida a versão local e verifica os arquivos do envio.
+3. Confira o destino, os arquivos e os commits pendentes listados. Clique em **Confirmar envio** para autorizar o commit e o push. O fluxo inclui o texto, os arquivos de imagem afetados e o cadastro de assunto necessário. Mudanças independentes podem ser revisadas pelo menu **Git**.
+4. Após o push, o painel mostra **Enviado ao GitHub**. A confirmação online só aparece quando o workflow e o job de deploy do commit são bem-sucedidos. Use **Verificar deploy** para atualizar a situação. Se o workflow falhar, confira o erro na aba **Actions**, corrija a causa e publique a correção ou execute manualmente o workflow **GitHub Pages** no `main`.
+5. Para excluir ou despublicar um texto público, escolha **Apenas localmente** ou **Localmente e atualizar o site público**. A segunda opção abre a revisão antes do envio. Se você fechar a revisão ou o push falhar, a remoção fica pendente no painel. Use **Revisar envio** para tentar novamente. Um commit local criado antes de um push que falhou é reaproveitado na revisão seguinte.
 
 ### Usar GitHub Desktop
 
-Abra o repositório já clonado no GitHub Desktop. Em **Changes**, marque o texto público, as imagens relacionadas e os arquivos de configuração que você pretende enviar. Confira a lista, escreva a mensagem, clique em **Commit** e use **Push origin** quando estiver pronto. Para a primeira publicação, inclua o projeto e o workflow completos. Em seguida, execute o workflow no GitHub.
+Abra o repositório já clonado no GitHub Desktop. Em **Changes**, marque o texto público, as imagens relacionadas e os arquivos de configuração que você pretende enviar. Confira a lista, escreva a mensagem, clique em **Commit** e use **Push origin** quando estiver pronto. Com o workflow configurado, cada push no `main` dispara a publicação. Se o remoto tiver avançado, sincronize no Desktop antes de revisar o envio pelo editor.
 
 O editor usa a autenticação configurada no Git, sem gravar credenciais. Antes do primeiro commit público, confira o e-mail atribuído aos commits. Se desejar usar o endereço `noreply` fornecido pelo GitHub, configure-o na conta e no GitHub Desktop ou no Git. Essa mudança afeta commits futuros. [Configurar o e-mail de commit](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)
 

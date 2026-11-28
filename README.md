@@ -33,6 +33,10 @@ No Windows, depois da primeira inicialização do editor:
 .venv\Scripts\python.exe -m http.server 8000 --bind 127.0.0.1 --directory _site
 ```
 
-Abra [o site local](http://127.0.0.1:8000/). Para publicar no GitHub Pages, siga o [manual](docs/manual.md#publicar-no-github-pages).
+Abra [o site local](http://127.0.0.1:8000/). Na Escrivaninha, use **Publicar online** ou **Atualizar publicação online** e confira a revisão antes de confirmar. O painel de sincronização distingue arquivo enviado de deploy confirmado.
+
+No GitHub, selecione **Settings → Pages → Source → GitHub Actions**. Depois que [pages.yml](.github/workflows/pages.yml) estiver no `main` remoto, todo push nesse branch dispara um build e deploy. A execução manual continua na aba **Actions**. Envie a primeira atualização do workflow pelo GitHub Desktop se o editor indicar que o deploy automático ainda não está configurado.
+
+Ao excluir ou despublicar um texto público, escolha se a operação fica neste computador ou se deve seguir para a revisão do envio. A remoção do site pode deixar o conteúdo no histórico Git. O [manual](docs/manual.md#publicar-no-github-pages) detalha a recuperação de falhas e o uso do GitHub Desktop.
 
 O site pede aos buscadores que não o indexem por padrão. Um endereço GitHub Pages pode ser visitado por quem o conhecer. Rascunhos e originais privados ficam em `.local/`.

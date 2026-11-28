@@ -381,7 +381,7 @@ class GuardsTest(unittest.TestCase):
             review = git.push_review()
             self.assertEqual(review["files"], ["content/en/sample.md"])
             git.push(review["token"])
-            run.assert_called_once_with("push", "--porcelain", "--", "origin", "abcd:refs/heads/main")
+            run.assert_called_once_with("push", "--porcelain", "--no-follow-tags", "--", "origin", "abcd:refs/heads/main")
 
 
 if __name__ == "__main__":

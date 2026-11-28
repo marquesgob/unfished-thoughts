@@ -42,21 +42,30 @@ class Git:
         self.plans = {}
 
     def run(self, *args, ok=(0,)):
+        return self.run_bytes(*args, ok=ok).decode("utf-8", errors="replace")
+
+    def run_bytes(self, *args, ok=(0,)):
         # Inherit Git Credential Manager while preventing console prompts in the web server.
         env = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never"}
         for key in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR"):
             env.pop(key, None)
+        pathspec = [] if args[0] == "check-ignore" else ["--literal-pathspecs"]
         try:
             result = subprocess.run(
-                ["git", "--literal-pathspecs", "-c", "core.quotepath=false", *args], cwd=self.root,
+                ["git", *pathspec, "-c", "core.quotepath=false", *args], cwd=self.root,
                 env=env, capture_output=True, timeout=90, check=False,
             )
         except (FileNotFoundError, subprocess.TimeoutExpired) as exc:
             raise ValueError("Git não respondeu. Use o GitHub Desktop para continuar.") from exc
         if result.returncode not in ok:
             # Git errors can include a remote URL with embedded credentials.
+            if args[0] == "push":
+                reason = (result.stderr + b"\n" + result.stdout).lower()
+                if b"non-fast-forward" in reason or b"fetch first" in reason:
+                    raise ValueError("O remoto tem alterações novas. Sincronize no GitHub Desktop e revise o envio novamente.")
+                raise ValueError("Não foi possível enviar ao GitHub. Confira a conexão e a autenticação no GitHub Desktop e tente novamente.")
             raise ValueError(f"Git não concluiu a operação ({args[0]}). Confira a configuração no GitHub Desktop.")
-        return result.stdout.decode("utf-8", errors="replace")
+        return result.stdout
 
     def audit_privacy(self):
         entries = self.run("ls-files", "-z").split("\0")
@@ -197,5 +206,6 @@ class Git:
         (review,) = self.take(token, "push")
         if review != self.outgoing() or not review["commits"]:
             raise ValueError("O envio mudou desde a revisão ou não há commits pendentes.")
-        self.run("push", "--porcelain", "--", review["remote"], f'{review["head"]}:{review["target"]}')
+        self.run("push", "--porcelain", "--no-follow-tags", "--", review["remote"],
+                 f'{review["head"]}:{review["target"]}')
 
